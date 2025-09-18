@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: voice-config
+data:
+  redis-url: "redis://redis-service:6379"
+  postgres-host: "postgres-service"
+  postgres-port: "5432"
+  postgres-db: "voice_automation"
+  cors-origin: "https://voice-automation.example.com"
+  rate-limit-window-ms: "900000"
+  rate-limit-max-requests: "100"
+  session-timeout: "3600000"
+  max-failed-attempts: "5"
+  lockout-duration: "900000"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: voice-secrets
+type: Opaque
+data:
+  # Base64 encoded secrets - replace with actual values
+  deepgram-key: "eW91cl9kZWVwZ3JhbV9rZXlfaGVyZQ=="
+  openai-key: "eW91cl9vcGVuYWlfa2V5X2hlcmU="
+  browserbase-key: "eW91cl9icm93c2VyYmFzZV9rZXlfaGVyZQ=="
+  elevenlabs-key: "eW91cl9lbGV2ZW5sYWJzX2tleV9oZXJl"
+  jwt-secret: "eW91cl9qd3Rfc2VjcmV0X21pbmltdW1fMzJfY2hhcmFjdGVyc19oZXJl"
+  encryption-key: "eW91cl9lbmNyeXB0aW9uX2tleV8zMl9jaGFyYWN0ZXJzX2hlcmU="
+  postgres-password: "cGFzc3dvcmQ="
